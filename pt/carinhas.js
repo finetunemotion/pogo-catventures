@@ -1,0 +1,1 @@
+const K={oi:0,feliz:1,uau:2,pensa:3,sono:4,tonto:5};export const carinha=(k="oi",cl="")=>`<span class="pip ${cl}" style="--k:${K[k]??0}" aria-hidden="true"></span>`,mudaCara=(e,k)=>{e&&e.style.setProperty("--k",K[k]??0)};
