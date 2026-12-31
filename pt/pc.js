@@ -1,1 +1,1 @@
-export const PC=(()=>{try{return window.NATIVO||/Android|iPhone|iPad/.test(navigator.userAgent)?0:matchMedia("(hover:hover) and (pointer:fine)").matches&&Math.max(screen.width,screen.height)>=1e3?1:0}catch{return 0}})();PC&&document.documentElement.classList.add("pc");
+export const PC=(()=>{try{return/Android|iPhone|iPad/.test(navigator.userAgent)?0:matchMedia("(hover:hover) and (pointer:fine)").matches&&Math.max(screen.width,screen.height)>=1e3?1:0}catch{return 0}})();PC&&document.documentElement.classList.add("pc");
