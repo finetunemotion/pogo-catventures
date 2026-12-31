@@ -1,4 +1,4 @@
-import*as THREE from"./tres.js";import{N,RZ}from"./mundo.js";const C=h=>new THREE.Color(h);export const EST=new THREE.DataTexture(new Uint8Array(N*N),N,N,THREE.RedFormat);EST.wrapS=EST.wrapT=THREE.RepeatWrapping,EST.magFilter=EST.minFilter=THREE.LinearFilter;const dR=new Uint8Array(65536);{let s=20261229;for(let i=0;i<65536;i++)s=Math.imul(s^s>>>15,s|1)+1831565813|0,dR[i]=(s^s>>>14)>>>7&255}export const RU=new THREE.DataTexture(dR,256,256,THREE.RedFormat);RU.wrapS=RU.wrapT=THREE.RepeatWrapping,RU.magFilter=RU.minFilter=THREE.LinearFilter,RU.needsUpdate=!0;export const U={uRu:{value:RU},uLn:{value:0},uT:{value:0},uP:{value:new THREE.Vector3},uCz:{value:1e5},uCt:{value:0},uSol:{value:C("#fff0c8")},uSom:{value:C("#b9c4ee")},uSup:{value:9},uFun:{value:0},uLan:{value:0},uEst:{value:EST},uDa:{value:1},uBeat:{value:0},uNoi:{value:0},uAr:{value:C("#3b3664")},uShm:{value:null},uShq:{value:1},uLz:{value:[0,1,2,3,4,5].map(()=>new THREE.Vector4(0,-99,0,0))}};const RUI=`uniform sampler2D uRu;float hs(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+import*as THREE from"./tres.js";import{N,RZ}from"./mundo.js";const C=h=>new THREE.Color(h);export const EST=new THREE.DataTexture(new Uint8Array(N*N),N,N,THREE.RedFormat);EST.wrapS=EST.wrapT=THREE.RepeatWrapping,EST.magFilter=EST.minFilter=THREE.LinearFilter;const dR=new Uint8Array(65536);{let s=20261229;for(let i=0;i<65536;i++)s=Math.imul(s^s>>>15,s|1)+1831565813|0,dR[i]=(s^s>>>14)>>>7&255}export const RU=new THREE.DataTexture(dR,256,256,THREE.RedFormat);RU.wrapS=RU.wrapT=THREE.RepeatWrapping,RU.magFilter=RU.minFilter=THREE.LinearFilter,RU.needsUpdate=!0;export const U={uRu:{value:RU},uLn:{value:0},uT:{value:0},uP:{value:new THREE.Vector3},uCz:{value:1e5},uCt:{value:0},uSol:{value:C("#fff0c8")},uSom:{value:C("#b9c4ee")},uSup:{value:9},uFun:{value:0},uLan:{value:0},uEst:{value:EST},uDa:{value:1},uBeat:{value:0},uNoi:{value:0},uAr:{value:C("#3b3664")},uShm:{value:null},uShq:{value:1},uFq:{value:new THREE.Vector4(0,0,1e-4,1e-4)},uTl:{value:0},uLz:{value:[0,1,2,3,4,5].map(()=>new THREE.Vector4(0,-99,0,0))}};const RUI=`uniform sampler2D uRu;float hs(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float ns(vec2 p){vec2 i=floor(p),f=p-i;return texture2D(uRu,(i+f*f*(3.-2.*f)+.5)/256.).r;}`;export const GLRUI=RUI;const SOMBRA=`#ifdef USE_SHADOWMAP
 #if NUM_DIR_LIGHT_SHADOWS > 0
 uniform sampler2D directionalShadowMap[NUM_DIR_LIGHT_SHADOWS];varying vec4 vDirectionalShadowCoord[NUM_DIR_LIGHT_SHADOWS];
@@ -7,23 +7,26 @@ struct DirectionalLightShadow{float shadowIntensity;float shadowBias;float shado
 uniform highp sampler2DShadow uShm;uniform float uShq;
 float getShadow(sampler2D sm,vec2 sz,float it,float bi,float ra,vec4 sc){vec3 c=sc.xyz/sc.w;c.z+=bi;if(c.x<0.||c.x>1.||c.y<0.||c.y>1.||c.z>1.||uShq<-.5)return 1.;if(uShq<.5)return texture(uShm,c);vec2 p=.85/sz;return .25*(texture(uShm,vec3(c.xy+vec2(-p.x,-p.y),c.z))+texture(uShm,vec3(c.xy+vec2(p.x,-p.y),c.z))+texture(uShm,vec3(c.xy+vec2(-p.x,p.y),c.z))+texture(uShm,vec3(c.xy+p,c.z)));}
 #endif`;export const VCORTE=`uniform float uCz,uCt;uniform vec3 uP;
-float corta(float z){float d=z-uCz;return uCt<=0.||d<=0.?0.:clamp(uCt*3.-d*.05,0.,1.);}`,VMUNDO=`vec4 pm=vec4(transformed,1.);
+float corta(float z){float d=z-uCz;return uCt<=0.||d<=0.?0.:clamp(uCt*3.-d*.05,0.,1.);}
+float cortaF(float z){return corta(z-${(RZ*3.1).toFixed(4)});}`,VMUNDO=`vec4 pm=vec4(transformed,1.);
 #ifdef USE_INSTANCING
 pm=instanceMatrix*pm;
 #endif
 pm=modelMatrix*pm;`;export function pinta(mat,o={}){return mat.onBeforeCompile=s=>{Object.assign(s.uniforms,U,o.uni||{}),s.vertexShader=`${VCORTE}${o.vh||""}
-varying vec3 vM;varying vec3 vNm;uniform float uT;
+varying vec3 vM;varying vec3 vNm;varying float vKf;uniform float uT;
 `+s.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
 ${o.v||""}`).replace("#include <project_vertex>",`${VMUNDO}
 float czz=${o.cz||(o.inst?"(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).z":"pm.z")};vM=pm.xyz;vNm=mat3(modelMatrix)*objectNormal;
 #ifdef USE_INSTANCING
 vNm=mat3(modelMatrix)*mat3(instanceMatrix)*objectNormal;
 #endif
-vNm=normalize(vNm);vec4 pb=pm;vec2 dp=pm.xz-uP.xz;pb.y-=dot(dp,dp)*.0032;float qc=corta(czz);pb.y-=qc*qc*27.;vec4 mvPosition=viewMatrix*pb;gl_Position=projectionMatrix*mvPosition;if(qc>=1.)gl_Position=vec4(0.,0.,-9.,1.);`).replace("#include <worldpos_vertex>","vec4 worldPosition=pm;"),s.fragmentShader=`varying vec3 vM;varying vec3 vNm;uniform float uT,uSup,uFun,uLan,uDa,uBeat,uNoi,uCz,uCt,uLn;uniform vec3 uP,uSom,uSol,uAr;uniform vec4 uLz[6];${RUI}${o.fh||""}
+vNm=normalize(vNm);vec4 pb=pm;vec2 dp=pm.xz-uP.xz;pb.y-=dot(dp,dp)*.0032;float qc=cortaF(czz);vKf=uCt<=0.?0.:max(0.,((czz-uCz)/${RZ.toFixed(5)}+.23)/.88);pb.y-=qc*qc*27.;vec4 mvPosition=viewMatrix*pb;gl_Position=projectionMatrix*mvPosition;if(qc>=1.)gl_Position=vec4(0.,0.,-9.,1.);`).replace("#include <worldpos_vertex>","vec4 worldPosition=pm;"),s.fragmentShader=`varying vec3 vM;varying vec3 vNm;varying float vKf;float fB=0.;uniform vec4 uFq;uniform float uTl;uniform float uT,uSup,uFun,uLan,uDa,uBeat,uNoi,uCz,uCt,uLn;uniform vec3 uP,uSom,uSol,uAr;uniform vec4 uLz[6];${RUI}${o.fh||""}
 `+s.fragmentShader.replace("#include <shadowmap_pars_fragment>",SOMBRA).replace("#include <color_fragment>",`#include <color_fragment>
+${o.fora?"":"if(vKf>0.){vec2 hB=(vM.xy-uFq.xy-vec2(0.,vKf*uTl))*uFq.zw;float qB=dot(hB,hB),rB=vKf*uCt;if(qB<rB)discard;fB=1.-smoothstep(rB,rB*1.18+.02,qB);}"}
 ${o.f||""}`).replace("#include <emissivemap_fragment>",`#include <emissivemap_fragment>
 ${o.e||""}`).replace("#include <fog_fragment>",`#include <fog_fragment>
-${o.fora?"":`if(uCt>0.){float pz=(uCz-vM.z)/${RZ.toFixed(4)}-.85;float fd=smoothstep(-.27,-.09,pz)*smoothstep(-.3,.8,uSup-vM.y)*uCt;float pf=(max(smoothstep(.0,.35,pz)*.5,fd*.3)+clamp(pz/6.,0.,1.)*.42)*uCt;vec3 ar=mix(fogColor*.92,uAr,smoothstep(-.4,1.6,uSup-vM.y));gl_FragColor.rgb=mix(gl_FragColor.rgb,ar,pf)*(1.-.5*fd);${o.vidro?"":"gl_FragColor.a=1.-(max(smoothstep(.0,.35,pz)*.55,fd*.36)+clamp(pz/6.,0.,1.)*.45)*uCt;"}}`}`).replace("#include <lights_fragment_end>",`iblIrradiance*=.0;
+${o.fora?"":`if(uCt>0.){float pz=(uCz-vM.z)/${RZ.toFixed(4)}-.85;float fd=smoothstep(-.27,-.09,pz)*smoothstep(-.3,.8,uSup-vM.y)*uCt;float pf=(max(smoothstep(.0,.35,pz)*.5,fd*.3)+clamp(pz/6.,0.,1.)*.42)*uCt;vec3 ar=mix(fogColor*.92,uAr,smoothstep(-.4,1.6,uSup-vM.y));gl_FragColor.rgb=mix(gl_FragColor.rgb,ar,pf)*(1.-.5*fd);${o.vidro?"":"gl_FragColor.a=1.-(max(smoothstep(.0,.35,pz)*.55,fd*.36)+clamp(pz/6.,0.,1.)*.45)*uCt;"}}
+if(vKf>0.){float aB=min(1.,vKf)*uCt;float lB=dot(gl_FragColor.rgb,vec3(.3,.59,.11));gl_FragColor.rgb=mix(gl_FragColor.rgb,lB*vec3(.86,.78,1.12),.34*aB)*(1.-.34*aB)*(1.-.5*fB*aB);${o.vidro?"":"gl_FragColor.a=1.-.42*aB;"}}`}`).replace("#include <lights_fragment_end>",`iblIrradiance*=.0;
 #include <lights_fragment_end>
 float dp=smoothstep(.34,.62,ns(vM.xz*.105+vec2(uT*.02,uT*.013))*.68+ns(vM.xz*.31-vec2(uT*.03,0.))*.32);dp=mix(1.,dp,uDa);
 reflectedLight.directDiffuse*=mix(.34,1.1,dp);reflectedLight.indirectDiffuse*=mix(uSom,vec3(1.),dp*.75);reflectedLight.directSpecular*=mix(.15,1.,dp);reflectedLight.indirectSpecular*=mix(uSom*.8,vec3(1.),dp*.75);
