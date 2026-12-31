@@ -1,0 +1,42 @@
+{
+ "name": "Pogo Catventures",
+ "short_name": "Pogo",
+ "description": "A cozy 3D mining adventure. Bounce, drill and explore a giant round planet as Pogo, a kitten astronaut on a pogo stick.",
+ "lang": "en",
+ "start_url": "index.html#en",
+ "scope": "./",
+ "id": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#dcebd6",
+ "theme_color": "#cfe8df",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-m-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-m-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
