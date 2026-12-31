@@ -183,6 +183,19 @@ h1,h2,h3,p,ul{margin:0}h1,h2,h3,b{font-weight:600}h1,h2,h3{line-height:1.12}[hid
 @media(max-height:640px){.vg b{display:none}.inv #meio{--bo:0}#painel.inv{--bo:206px;--fi:98px;--ce:62px}.grade{grid-template-rows:var(--ce)}.ficha h3{font-size:16px}.ficha p{font-size:13px}}
 @media(min-aspect-ratio:115/100){#painel.inv{inset:0;--bo:0px;--vg:clamp(48px,17vh,84px)}.inv .lado{top:8px;bottom:8px}.inv .lado.d{right:calc(50% + 8px)}.bolsa{left:calc(50% + 2px);right:4px;top:72px;bottom:74px;height:auto}.prs{left:calc(-100vw/2 + 70px);right:calc(100% + 110px);top:auto;bottom:-40px;flex-wrap:wrap}.prs .selo{font-size:12px;padding:2px 7px}.grade{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));grid-auto-rows:62px;overflow:hidden auto;touch-action:pan-y}.cel{max-width:70px}.inv #coach{left:auto!important;right:8px!important;width:46%;bottom:80px!important}}
 .tri.um .pa,.tri.um .tl_ span:last-child{display:none}.tri.um .dg,.tri.um .tl_{grid-template-rows:66px 26px}
+kbd{display:none}
+.pc #hud{max-width:none;--bs:26px}.pc #ht{width:min(620px,100%);margin:0 auto}.pc #hud .rd,.pc #hud.lim .rd,.pc #hud.tb .rd{right:auto;bottom:var(--bs)}
+.pc #hud #brc,.pc #hud.lim #brc{left:calc(50% - 104px);width:92px;height:92px;bottom:var(--bs)}.pc #hud #merg,.pc #hud.lim #merg{left:calc(50% + 4px);width:104px;height:104px;bottom:calc(var(--bs) - 4px)}
+.pc #hud #bmb,.pc #hud.lim #bmb{left:calc(50% - 194px);width:76px;height:76px;bottom:var(--bs)}.pc #hud #sub,.pc #hud.lim #sub{left:calc(50% + 124px);width:76px;height:76px;bottom:var(--bs)}
+.pc #hud #bson,.pc #hud.lim #bson,.pc #hud.tb #bson{left:calc(50% - 262px);bottom:var(--bs)}.pc #hud #bbus,.pc #hud.lim #bbus,.pc #hud.tb #bbus{left:calc(50% - 326px);bottom:var(--bs)}
+.pc #fil{left:calc(50% + 218px);bottom:var(--bs);grid-auto-flow:column;gap:12px}.pc #hud .fil{bottom:auto}
+.pc #entra{left:50%;transform:translateX(-50%);bottom:calc(var(--bs) + 124px);animation:none}.pc #msg,.pc #hud.lim #msg{left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--bs) + 128px);width:max-content;max-width:460px;text-align:center}
+.pc #aula{left:26px;right:auto;bottom:var(--bs);width:min(380px,calc(50vw - 360px));min-width:290px}.pc #esq{left:26px;top:26px}.pc #cata{right:26px;top:26px}
+.pc #hud kbd{display:block;position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);min-width:24px;padding:1px 7px 2px;border-radius:8px;background:#4a3f5cf0;color:#fff;font:600 13px/18px var(--f);text-align:center;white-space:nowrap;box-shadow:0 2px 0 #2f2740}.pc #hud #entra kbd{position:static;transform:none;margin-left:8px}.pc #hud .pq kbd{bottom:-15px}
+.pc #cv{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cpath d='M5 4l22 9.500-9.300 3.700L13.500 27z' fill='%23fff9ee' stroke='%234a3f5c' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 5 4,default}
+@media(max-width:1000px){.pc #aula{bottom:auto;top:200px;width:300px}}
+@media(max-height:640px){.pc #hud{--bs:20px}.pc #hud #brc,.pc #hud #merg,.pc #hud #bmb,.pc #hud #sub{scale:.82;transform-origin:50% 100%}}
+.pc .vg>span{background-image:url(ui/hd/moldura.webp)}.pc .bolsa{border-image:url(ui/hd/bolsa.webp) 176 fill/30px stretch}.pc .ficha{border-image:url(ui/hd/papel.webp) 53 fill/12px stretch}.pc .cel{background-image:url(ui/hd/bolso.webp)}.pc #hud kbd{z-index:2}
 </style>
 <div id="veu" hidden><div id="cx" role="dialog" aria-modal="true"></div></div>
 <script src="en/dados.js"></script>
